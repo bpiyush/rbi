@@ -44,3 +44,23 @@ VAE decoder tiling is enabled by default, matching the original evaluation pipel
 The tested configuration is BF16, one H200 NVL, no offload. `--offload cpu` and `--offload disk` expose backend options but were not validated as low-memory recipes in this release. Larger canvases and longer clips increase memory. The reported allocation does not include every CUDA/driver allocation or CPU RAM.
 
 For the checked 81-frame example, the extracted pipeline and the original Civo pipeline produced identical uint8 decoded pixels under the same seed, prompt, base files, adapter, and tiled decoder. This is a regression check on one configuration, not a guarantee of bitwise agreement across GPU types or library versions.
+
+## Python API
+
+The CLI and public API use the same generation function:
+
+```python
+from rbi import generate
+
+output = generate(
+    "assets/two-people/input.mp4",
+    output="outputs/example.mp4",
+    models="checkpoints/models.json",
+    width=416,
+    height=256,
+    max_frames=81,
+    seed=42,
+)
+```
+
+The result is a `pathlib.Path` pointing to the MP4. A sibling JSON file records the input hash, model paths, adapter hash, frame counts, settings, and GPU measurements. Omit `max_frames` to retain the full input duration. `offload="none"` and `vae_tiling=True` match the validated recipe; see the limitations above before changing them. Each invocation loads the model and refuses to overwrite an existing output.

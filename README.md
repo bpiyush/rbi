@@ -1,63 +1,97 @@
-# Recognition-by-Imagination
+<h1 align="center"><strong>RECOGNITION-BY-IMAGINATION:<br>A GENERATIVE APPROACH TO FORM-FROM-MOTION</strong></h1>
 
-**A Generative Approach to Form-from-Motion**
+<p align="center">
+  <a href="https://bpiyush.github.io/johansson/"><img src="https://img.shields.io/badge/Project_Page-333333?style=for-the-badge" alt="Project page"></a>
+  <a href="https://github.com/bpiyush/rbi"><img src="https://img.shields.io/badge/Code-333333?style=for-the-badge&amp;logo=github" alt="Code"></a>
+  <a href="https://huggingface.co/datasets/bpiyush/johanssonbench"><img src="https://img.shields.io/badge/Dataset-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Dataset"></a>
+  <a href="https://huggingface.co/bpiyush/RBI-LTX2-19B"><img src="https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Model"></a>
+</p>
 
-Piyush Bagad · Makarand Tapaswi · Andrew Zisserman
+<p align="center">Piyush Bagad · Makarand Tapaswi · Andrew Zisserman<br>University of Oxford · IIIT Hyderabad</p>
 
-[Project page](https://bpiyush.github.io/johansson/) · [Model](https://huggingface.co/bpiyush/RBI-LTX2-19B)
+## Inference
 
-Turn Johansson keypoint videos into imagined RGB videos using an LTX-2 IC-LoRA adapter. This repository contains inference, the NTU RGB → keypoints → latents → fine-tuning pipeline, and the exact training split lists.
+| Input: Johansson keypoints | Generated RGB |
+|:---:|:---:|
+| [![Moving keypoints of two people](assets/two-people/input.gif)](assets/two-people/input.mp4) | [![Imagined RGB video of two people walking](assets/two-people/generated.gif)](assets/two-people/generated.mp4) |
 
-## Install
+*Two people walking — an actual example from the [project page](https://bpiyush.github.io/johansson/#qualitative-keypoints). Click either preview for the full MP4. Both original videos are included in [assets/two-people](assets/two-people/).*
 
-Linux, an NVIDIA CUDA GPU, Python 3.10, and FFmpeg are required for the model pipelines. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and make `ffmpeg` and `ffprobe` available on your PATH, then run from this repository:
+Can a model recognize an action from motion alone? Johansson's point-light displays reduce people to a handful of moving keypoints: their movement reveals the action even when individual frames offer little information about form. As shown on the [project page](https://bpiyush.github.io/johansson/), modern discriminative multimodal language models struggle with these signals.
+
+**Recognition-by-Imagination (RBI)** first generates a realistic RGB video from the keypoint motion, then uses a standard multimodal language model to recognize the action. The generator imagines plausible people and surroundings; it does not recover the original appearance. This repository provides the **LTX-2 IC-LoRA generator**, its training pipeline, and a small [recognition example](docs/recognition.md). The model also exhibits generalization to multiple people and other motion stimuli; see the project page for qualitative results.
+
+### Setup
+
+Use Linux, an NVIDIA CUDA GPU, Python 3.10, and FFmpeg (`ffmpeg` and `ffprobe` on your PATH). Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then:
 
 ```bash
+git clone https://github.com/bpiyush/rbi.git
+cd rbi
 uv sync --frozen --python 3.10 --extra gpu --extra dev
 source .venv/bin/activate
-```
-
-The three LTX packages are included under `vendor/ltx` at the audited source revision. You do not need the original research repositories. The lockfile pins dependencies; the release commands are under `src/rbi`.
-
-Tests were run on a **single NVIDIA H200 NVL** through Civo Slurm. Small stage-one inference examples used about 37 GiB peak allocated GPU memory; the three-step training smoke test used about 48 GiB. These are measured examples, not guaranteed minimum requirements for every clip. Full-length training buckets can require more memory. CPU inference and Mac model execution are not supported by this recipe.
-
-## Generate RGB from keypoints
-
-Download the adapter, distilled LTX-2 base, and Gemma text encoder. These are large model downloads; accept Gemma's terms and run `hf auth login` if access requires it.
-
-```bash
 python -m rbi.download
-python scripts/download_example.py
-python -m rbi.infer examples/two-people.mp4 --width 416 --height 256 \
-  --max-frames 81 --output outputs/two-people.mp4
 ```
 
-The example command uses a landscape canvas and an explicit 81-frame cap. For your own NTU inputs, `python -m rbi.infer keypoints.mp4 --output outputs/generated.mp4` uses the defaults below.
+The download command fetches the released adapter, distilled LTX-2 base, and Gemma text encoder, and writes `checkpoints/models.json`. Accept Gemma's terms and run `hf auth login` if prompted for access. These are large model downloads. The LTX source packages are included in `vendor/ltx`; the original research repositories are not needed.
 
-The default output is **256 × 416 at the input frame rate**, using seed 42, the distilled eight-step schedule, and stage one only. There is no audio. Every input frame is used; the model's temporary repeated-frame padding is removed from the saved video. Settings, hashes, dimensions, time, and GPU memory are saved beside each output in JSON.
+### Python API
+
+```python
+from rbi import generate
+
+video = generate(
+    "assets/two-people/input.mp4",
+    output="outputs/two-people-python.mp4",
+    width=416,
+    height=256,
+    max_frames=81,
+)
+print(video)
+```
+
+`generate` returns the saved video's path and writes a JSON record of the settings beside it. This example processes the first 81 frames; omit `max_frames` to process the full clip. Each call loads the model. You can also pass `models="path/to/models.json"` and `seed=42`.
+
+### Command line
 
 ```bash
-# Explicitly limit a long clip for a first test.
-python -m rbi.infer path/to/keypoints.mp4 \
-  --max-frames 81 --output outputs/short.mp4
-
-# Optional larger canvas; dimensions are the actual output size, multiples of 32.
-python -m rbi.infer path/to/keypoints.mp4 \
-  --width 480 --height 832 --output outputs/larger.mp4
+python -m rbi.infer assets/two-people/input.mp4 \
+  --width 416 --height 256 --max-frames 81 \
+  --output outputs/two-people-cli.mp4
 ```
 
-The larger canvas is an option, not the paper's stage-one setting. The conditioner resizes and center-crops to the requested aspect ratio. See [the inference details](docs/inference.md) before changing geometry, precision, tiling, or offloading.
+For a prepared NTU keypoint video, use the default portrait canvas:
 
-If the base weights already exist, reuse their paths through a model manifest; [the documentation](docs/inference.md) shows its format. `rbi.download --reuse-models checkpoints/models.json --output checkpoints/downloaded` still downloads and checksum-verifies the published adapter.
+```bash
+python -m rbi.infer path/to/keypoints.mp4 --output outputs/generated.mp4
+```
 
-## Prepare training data
+The defaults are **256 × 416**, the input frame rate, seed 42, the distilled eight-step schedule, and stage one only, without audio. Width and height specify the actual output size and must be multiples of 32. Every input frame is used unless explicitly capped; temporary repeated-frame padding is removed from the output. The conditioner resizes and center-crops to the requested aspect ratio.
 
-Obtain NTU RGB videos through the dataset's own access process. Keep the original filenames, for example `S001C001P001R001A006_rgb.mp4`. Original RGB videos are not included here.
+Small inference examples used about **37 GiB** peak allocated GPU memory on a single H200 NVL. Longer clips and larger canvases require more memory; CPU and Mac inference are not supported by this recipe. See [inference details](docs/inference.md) for existing model files, geometry, tiling, and offloading.
+
+## Training
+
+### Dataset and splits
+
+[JohanssonBench on Hugging Face](https://huggingface.co/datasets/bpiyush/johanssonbench) contains one combined evaluation CSV and two separate training CSVs. The same files are included in [configs/splits](configs/splits/).
+
+| CSV | Contents | Rows |
+|---|---|---:|
+| [johanssonbench-eval.csv](configs/splits/johanssonbench-eval.csv) | NTU525 + NTU250 + UTD861 evaluation | 1,636 |
+| [ntu-train14k.csv](configs/splits/ntu-train14k.csv) | NTU14K training | 14,082 |
+| [ntu-train7k.csv](configs/splits/ntu-train7k.csv) | NTU7K training | 7,363 |
+
+The evaluation CSV retains the original sample IDs, labels, and subset identifiers. **Use NTU14K for NTU525 seen-action evaluation; use NTU7K for NTU250 unseen-action evaluation.** NTU14K includes NTU250's action classes, so it does not support that unseen-action claim. See the [dataset card](docs/DATASET_CARD.md) for the schema and loading examples.
+
+Obtain NTU RGB videos through the dataset's own access process and keep their original filenames, such as `S001C001P001R001A006_rgb.mp4`. The CSV release contains split metadata, not the source videos.
+
+### 1. Convert RGB videos to keypoints
 
 ```bash
 python -m rbi.download --pose-only
 
-# Start with three samples and inspect their crops/keypoints.
+# Inspect three samples before processing the full split.
 python -m rbi.prepare \
   --rgb-dir /path/to/NTU60/rgb \
   --split configs/splits/ntu-train14k.csv \
@@ -68,48 +102,42 @@ python scripts/review_server.py
 # Open http://localhost:8010/review/
 ```
 
-For each video, this writes a crop overlay, cropped RGB, letterboxed RGB, white body-keypoint video, and metadata. The fixed crop covers all detected people throughout the clip; the training canvas is **width 480 × height 832**. DWPose runs after cropping and letterboxing, with radius-6 white body dots and no faces, hands, bones, or temporal tracking. Frame count, rate, and alignment are checked. See [preprocessing](docs/preprocessing.md).
+Each sample includes a crop overlay, cropped RGB, letterboxed RGB, white body-keypoint video, and metadata. The fixed crop covers all detected people throughout the clip; the training canvas is **480 × 832**. DWPose runs after cropping and letterboxing, using radius-6 white body dots without faces, hands, bones, or temporal tracking. Frame count, rate, and alignment are checked. See [preprocessing](docs/preprocessing.md) for the exact crop, sharding, and resumption rules.
 
-To prepare the full split, omit `--limit` and choose a new output directory such as `outputs/ntu14k`. Existing sample directories are never overwritten. Sharding and resumption are described in the preprocessing guide.
+To prepare the full split, omit `--limit` and choose a new output directory, for example `outputs/ntu14k`. Existing sample directories are never overwritten.
 
-## Cache latents and fine-tune
+### 2. Prepare latents
 
 ```bash
-# Adds the dev base used for training.
 python -m rbi.download --training
 
-# A small end-to-end check, including decoded latent reconstructions.
+# Small check with decoded latent reconstructions for inspection.
 python -m rbi.cache review/preprocessing/dataset.json \
   --output review/latents --decode --smoke
+
+# After preparing the full split:
+python -m rbi.cache outputs/ntu14k/dataset.json \
+  --output outputs/ntu14k/latents
+```
+
+### 3. Fine-tune LTX-2
+
+```bash
+# Three-step smoke test before starting a full run.
 python -m rbi.train --latents review/latents \
   --output review/training-smoke --smoke
+
+# Full NTU14K training: 3,000 optimizer steps.
+python -m rbi.train --latents outputs/ntu14k/latents \
+  --output outputs/ntu14k-run
 ```
 
-`--smoke` uses 33-frame clips and three optimizer steps. It checks the pipeline and produces a loadable adapter; it is not a useful trained model.
+The [training configuration](configs/train-ntu14k.yaml) uses rank/alpha 64, batch size 1, gradient accumulation 4, and learning rate 0.0002. **Training uses the 19B dev model; inference and the production latent cache use the 19B distilled model.** The smoke test uses 33-frame clips and three optimizer steps; it checks the pipeline rather than producing a useful model. It used about 48 GiB peak allocated GPU memory on an H200 NVL. Full training buckets can require more memory.
 
-For the complete recipe, prepare the full split and run:
+See [training details](docs/training-recipe.md) for temporal buckets, checkpoint resumption, multi-GPU launch, and the original validation settings. Automatic validation generation and WandB are disabled in the release wrapper.
 
-```bash
-python -m rbi.cache outputs/ntu14k/dataset.json --output outputs/ntu14k/latents
-python -m rbi.train --latents outputs/ntu14k/latents --output outputs/ntu14k-run
-```
+### Validation and attribution
 
-The training configuration is [configs/train-ntu14k.yaml](configs/train-ntu14k.yaml): rank/alpha 64, 3,000 steps, batch size 1, gradient accumulation 4, learning rate 0.0002. **Training uses the 19B dev model; inference and the production latent cache use the 19B distilled model.** Automatic validation generation and WandB are disabled in the release wrapper. See [training details](docs/training-recipe.md) for temporal buckets, multi-GPU launch, and the original validation settings.
-
-NTU14K is appropriate for NTU525 seen-action evaluation. **Do not report its NTU250 results as unseen-action generalization.** That protocol uses the separate NTU7K split/checkpoint.
-
-## Recognition and MLLM data
-
-A small Qwen3-VL recognition command and JSONL exporter support evaluation on JKP or generated RGB. See [recognition](docs/recognition.md) for commands and the differences from the paper’s full model sweep.
-
-## Review and verification
-
-See [the validation report](docs/VALIDATION.md) for the tests actually run, hardware, comparison with the original code, and remaining limits. Generated review media and private dataset paths are excluded from Git. Lightweight checks:
-
-```bash
-python -m pytest -q
-```
-
-## Attribution
+The [validation report](docs/VALIDATION.md) records the checks run on Civo, comparisons with the original code, and their limits. Run lightweight checks with `python -m pytest -q`.
 
 Built with [LTX-2](https://github.com/Lightricks/LTX-2). Its code and derivatives, including the adapter, are subject to the [LTX-2 Community License](LICENSE), including its use restrictions. DWPose derives from [VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun) under Apache-2.0. The extracted JohanssonBench utilities retain their MIT notice. See [NOTICE](NOTICE) and [licenses](licenses). Dataset and third-party model terms remain separate.
