@@ -17,7 +17,12 @@ tags:
 
 Piyush Bagad · Makarand Tapaswi · Andrew Zisserman
 
-[Project page](https://bpiyush.github.io/johansson/)
+<p align="center">
+  <a href="https://bpiyush.github.io/johansson/"><img src="https://img.shields.io/badge/%F0%9F%8C%90-Project_Page-blue?style=plastic" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/bpiyush/johanssonbench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-yellow?style=plastic" alt="Dataset"></a>
+  <a href="https://huggingface.co/bpiyush/RBI-LTX2-19B"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Model-yellow?style=plastic" alt="Model"></a>
+  <a href="https://github.com/bpiyush/rbi"><img src="https://img.shields.io/badge/%F0%9F%92%BB-GitHub-black?style=plastic" alt="GitHub"></a>
+</p>
 
 This repository contains the step-3000 IC-LoRA adapter for **Recognition-by-Imagination: A Generative Approach to Form-from-Motion**. It converts Johansson body-keypoint videos into generated RGB video. The RGB output is an imagined realization of the motion, not a reconstruction of the original person's appearance or surroundings.
 
@@ -59,3 +64,25 @@ Use this NTU14K adapter for the NTU525 seen-action protocol. **It is not the hel
 ## License and attribution
 
 Built with LTX-2 by Lightricks. The adapter is an LTX-2 derivative and is distributed under the complete **LTX-2 Community License**, including all use restrictions and policies; see `LICENSE`. The base model, text encoder, and datasets retain their respective terms. No original NTU RGB videos or Gemma weights are included here.
+
+## Citation
+
+If you find this work useful, please consider citing:
+
+```bibtex
+@misc{BagadRBI2026,
+  author = {Piyush Bagad and Makarand Tapaswi and Andrew Zisserman},
+  title  = {Recognition-by-Imagination: A Generative Approach to Form-from-Motion},
+  year   = {2026},
+  url    = {https://bpiyush.github.io/johansson/}
+}
+```
+
+<a id="related-work"></a>
+
+## 📙 Related Work
+
+Please also consider checking out the following papers:
+
+- **Kadambi et al. — [Evaluating point-light biological motion in multimodal large language models](https://arxiv.org/abs/2509.23517)** (2025). Contemporary work introducing ActPLD and studying MLLMs' action understanding from Johansson-style point-light displays, including single-person and social interactions.
+- **Upadhyay et al. — [Time Blindness: Why Video-Language Models Can't See What Humans Can?](https://arxiv.org/abs/2505.24867)** (CVPR 2026). Introduces SpookyBench to study recognition from purely temporal cues in noise-like videos. We use SpookyBench stimuli in our qualitative demonstrations. [Project page](https://timeblindness.github.io/).

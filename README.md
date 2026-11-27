@@ -1,13 +1,28 @@
 <h1 align="center"><strong>RECOGNITION-BY-IMAGINATION:<br>A GENERATIVE APPROACH TO FORM-FROM-MOTION</strong></h1>
 
 <p align="center">
-  <a href="https://bpiyush.github.io/johansson/"><img src="https://img.shields.io/badge/Project_Page-333333?style=for-the-badge" alt="Project page"></a>
-  <a href="https://github.com/bpiyush/rbi"><img src="https://img.shields.io/badge/Code-333333?style=for-the-badge&amp;logo=github" alt="Code"></a>
-  <a href="https://huggingface.co/datasets/bpiyush/johanssonbench"><img src="https://img.shields.io/badge/Dataset-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Dataset"></a>
-  <a href="https://huggingface.co/bpiyush/RBI-LTX2-19B"><img src="https://img.shields.io/badge/Model-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;logoColor=black" alt="Model"></a>
+  <a href="https://bpiyush.github.io/johansson/"><img src="https://img.shields.io/badge/%F0%9F%8C%90-Project_Page-blue?style=plastic" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/bpiyush/johanssonbench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-yellow?style=plastic" alt="Dataset"></a>
+  <a href="https://huggingface.co/bpiyush/RBI-LTX2-19B"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Model-yellow?style=plastic" alt="Model"></a>
+  <a href="https://github.com/bpiyush/rbi"><img src="https://img.shields.io/badge/%F0%9F%92%BB-GitHub-black?style=plastic" alt="GitHub"></a>
 </p>
 
 <p align="center">Piyush Bagad · Makarand Tapaswi · Andrew Zisserman<br>University of Oxford · IIIT Hyderabad</p>
+
+## Table of Contents
+
+- [Inference](#inference)
+  - [Setup](#setup)
+  - [Python API](#python-api)
+  - [Command line](#command-line)
+- [Training](#training)
+  - [Dataset and splits](#dataset-and-splits)
+  - [Convert RGB videos to keypoints](#1-convert-rgb-videos-to-keypoints)
+  - [Prepare latents](#2-prepare-latents)
+  - [Fine-tune LTX-2](#3-fine-tune-ltx-2)
+  - [Validation and attribution](#validation-and-attribution)
+- [Citation](#citation)
+- [📙 Related Work](#related-work)
 
 ## Inference
 
@@ -141,3 +156,25 @@ See [training details](docs/training-recipe.md) for temporal buckets, checkpoint
 The [validation report](docs/VALIDATION.md) records the checks run on Civo, comparisons with the original code, and their limits. Run lightweight checks with `python -m pytest -q`.
 
 Built with [LTX-2](https://github.com/Lightricks/LTX-2). Its code and derivatives, including the adapter, are subject to the [LTX-2 Community License](LICENSE), including its use restrictions. DWPose derives from [VideoX-Fun](https://github.com/aigc-apps/VideoX-Fun) under Apache-2.0. The extracted JohanssonBench utilities retain their MIT notice. See [NOTICE](NOTICE) and [licenses](licenses). Dataset and third-party model terms remain separate.
+
+## Citation
+
+If you find this work useful, please consider citing:
+
+```bibtex
+@misc{BagadRBI2026,
+  author = {Piyush Bagad and Makarand Tapaswi and Andrew Zisserman},
+  title  = {Recognition-by-Imagination: A Generative Approach to Form-from-Motion},
+  year   = {2026},
+  url    = {https://bpiyush.github.io/johansson/}
+}
+```
+
+<a id="related-work"></a>
+
+## 📙 Related Work
+
+Please also consider checking out the following papers:
+
+- **Kadambi et al. — [Evaluating point-light biological motion in multimodal large language models](https://arxiv.org/abs/2509.23517)** (2025). Contemporary work introducing ActPLD and studying MLLMs' action understanding from Johansson-style point-light displays, including single-person and social interactions.
+- **Upadhyay et al. — [Time Blindness: Why Video-Language Models Can't See What Humans Can?](https://arxiv.org/abs/2505.24867)** (CVPR 2026). Introduces SpookyBench to study recognition from purely temporal cues in noise-like videos. We use SpookyBench stimuli in our qualitative demonstrations. [Project page](https://timeblindness.github.io/).

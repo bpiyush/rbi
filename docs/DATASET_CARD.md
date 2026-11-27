@@ -31,7 +31,12 @@ configs:
 
 Evaluation and training split metadata for **Recognition-by-Imagination: A Generative Approach to Form-from-Motion**, by Piyush Bagad, Makarand Tapaswi, and Andrew Zisserman.
 
-[Project page](https://bpiyush.github.io/johansson/) · [Code and preprocessing](https://github.com/bpiyush/rbi) · [Model](https://huggingface.co/bpiyush/RBI-LTX2-19B)
+<p align="center">
+  <a href="https://bpiyush.github.io/johansson/"><img src="https://img.shields.io/badge/%F0%9F%8C%90-Project_Page-blue?style=plastic" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/bpiyush/johanssonbench"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Dataset-yellow?style=plastic" alt="Dataset"></a>
+  <a href="https://huggingface.co/bpiyush/RBI-LTX2-19B"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Model-yellow?style=plastic" alt="Model"></a>
+  <a href="https://github.com/bpiyush/rbi"><img src="https://img.shields.io/badge/%F0%9F%92%BB-GitHub-black?style=plastic" alt="GitHub"></a>
+</p>
 
 JohanssonBench evaluates action recognition from moving body keypoints without the original RGB appearance. This release contains **three CSV files**: one combined evaluation manifest and two separate training manifests. It does not include RGB videos, keypoint videos, generated videos, or model weights.
 
@@ -115,3 +120,25 @@ train7k = load_dataset("bpiyush/johanssonbench", "ntu7k", split="train")
 Obtain source videos from [NTU RGB+D](https://rose1.ntu.edu.sg/dataset/actionRecognition/) and [UTD-MHAD](https://personal.utdallas.edu/~kehtar/UTD-MHAD.html), following their access conditions and citation requirements. This metadata release does not grant additional rights to their videos. See the [RBI preprocessing guide](https://github.com/bpiyush/rbi/blob/main/docs/preprocessing.md) for NTU RGB cropping and conversion to white body-keypoint videos.
 
 The release preserves the existing benchmark annotations; it does not relabel, resample, or silently remove evaluation examples. This benchmark focuses on motion-based action recognition and does not establish general video understanding performance.
+
+## Citation
+
+If you find this work useful, please consider citing:
+
+```bibtex
+@misc{BagadRBI2026,
+  author = {Piyush Bagad and Makarand Tapaswi and Andrew Zisserman},
+  title  = {Recognition-by-Imagination: A Generative Approach to Form-from-Motion},
+  year   = {2026},
+  url    = {https://bpiyush.github.io/johansson/}
+}
+```
+
+<a id="related-work"></a>
+
+## 📙 Related Work
+
+Please also consider checking out the following papers:
+
+- **Kadambi et al. — [Evaluating point-light biological motion in multimodal large language models](https://arxiv.org/abs/2509.23517)** (2025). Contemporary work introducing ActPLD and studying MLLMs' action understanding from Johansson-style point-light displays, including single-person and social interactions.
+- **Upadhyay et al. — [Time Blindness: Why Video-Language Models Can't See What Humans Can?](https://arxiv.org/abs/2505.24867)** (CVPR 2026). Introduces SpookyBench to study recognition from purely temporal cues in noise-like videos. We use SpookyBench stimuli in our qualitative demonstrations. [Project page](https://timeblindness.github.io/).
