@@ -1,0 +1,15 @@
+{
+  "base_repo": "Lightricks/LTX-2",
+  "base_revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+  "inference_file": "ltx-2-19b-distilled.safetensors",
+  "training_file": "ltx-2-19b-dev.safetensors",
+  "gemma_repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+  "gemma_revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+  "dwpose_repo": "yzd-v/DWPose",
+  "dwpose_revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+  "adapter_repo": "bpiyush/RBI-LTX2-19B",
+  "adapter_revision": "ed266c22e047c3c80634c80a74b9a1b2935acc4c",
+  "adapter_file": "rbi-ntu14k-step3000.safetensors",
+  "adapter_sha256": "6a48d52fac77e12aec18efc34bd97f8f111f547e80253bd629998281006de279",
+  "adapter_bytes": 654443424
+}

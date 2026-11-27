@@ -1,0 +1,676 @@
+{
+  "ltx_commit": "ddd887cd0eb8f6bb6a171c552a8da408ec311082",
+  "dwpose_johansson_commit": "05ef1a35fb6c4c8e2d393cfa58f50b15cf610bbb",
+  "files": {
+    "vendor/ltx/ltx-trainer/LICENSE": {
+      "release_sha256": "7c8ef302fa1444a3a5650c2dfa09c6927a52b233202431023abb32519f354397",
+      "source_sha256": null
+    },
+    "vendor/ltx/ltx-trainer/pyproject.toml": {
+      "release_sha256": "96e3864c9ff7a5c27ce06e892562de9b2fb1f6296f8beb27e22609010fda1662",
+      "source_sha256": "96e3864c9ff7a5c27ce06e892562de9b2fb1f6296f8beb27e22609010fda1662"
+    },
+    "vendor/ltx/ltx-trainer/README.md": {
+      "release_sha256": "b5367829a33b96929c514c8178b824485c64de9a6ec2cc784bc09265cfd151c1",
+      "source_sha256": "b5367829a33b96929c514c8178b824485c64de9a6ec2cc784bc09265cfd151c1"
+    },
+    "vendor/ltx/ltx-trainer/scripts/process_videos.py": {
+      "release_sha256": "f3e96e905c5439dd86151b62f164530f4987a7470583fb8aee2c9eaad01ff235",
+      "source_sha256": "f3e96e905c5439dd86151b62f164530f4987a7470583fb8aee2c9eaad01ff235"
+    },
+    "vendor/ltx/ltx-trainer/scripts/train.py": {
+      "release_sha256": "758403df4585bd522f9fc37815a283108430bb5ab44cdfa9585d09fab2f5619d",
+      "source_sha256": "758403df4585bd522f9fc37815a283108430bb5ab44cdfa9585d09fab2f5619d"
+    },
+    "vendor/ltx/ltx-trainer/scripts/process_dataset.py": {
+      "release_sha256": "31d5db3d7db7348373e2d9da9be61e62758541349ff5ed8bbec892b9ad14c145",
+      "source_sha256": "31d5db3d7db7348373e2d9da9be61e62758541349ff5ed8bbec892b9ad14c145"
+    },
+    "vendor/ltx/ltx-trainer/scripts/decode_latents.py": {
+      "release_sha256": "a907f884b144d97cf8775a32eca19acea29ce69b0b80cd05e44eb24998ccea19",
+      "source_sha256": "a907f884b144d97cf8775a32eca19acea29ce69b0b80cd05e44eb24998ccea19"
+    },
+    "vendor/ltx/ltx-trainer/scripts/process_captions.py": {
+      "release_sha256": "820d76cd4ecc3204b846a930fe41faec2e05d7fdb690376c0d8a64c2d4ce8262",
+      "source_sha256": "820d76cd4ecc3204b846a930fe41faec2e05d7fdb690376c0d8a64c2d4ce8262"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/sigma_tracker.py": {
+      "release_sha256": "3ee8ad72eccee7bb2c9dff8c1bfaa29d014ff0a90474a3a2cb553c9127f67240",
+      "source_sha256": "3ee8ad72eccee7bb2c9dff8c1bfaa29d014ff0a90474a3a2cb553c9127f67240"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/hf_hub_utils.py": {
+      "release_sha256": "dffe776138331be159a0c81eeb8e5f593d3d19aab103d6a509c391ed1b4e9065",
+      "source_sha256": "dffe776138331be159a0c81eeb8e5f593d3d19aab103d6a509c391ed1b4e9065"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/video_utils.py": {
+      "release_sha256": "52aaa30ece5e6fc52942de23f9a78f72b9d20204e4ed9c7a6801cfe5c7742f54",
+      "source_sha256": "52aaa30ece5e6fc52942de23f9a78f72b9d20204e4ed9c7a6801cfe5c7742f54"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/config.py": {
+      "release_sha256": "03c480febd5e1c7708cefe0e830a3748638d1caf1a5702162afb99b7368b5b5d",
+      "source_sha256": "03c480febd5e1c7708cefe0e830a3748638d1caf1a5702162afb99b7368b5b5d"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/validation_sampler.py": {
+      "release_sha256": "877854d5281644a9b77fd0bf8d061bb59d59b457603cac02591d2d57caf16200",
+      "source_sha256": "877854d5281644a9b77fd0bf8d061bb59d59b457603cac02591d2d57caf16200"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/quantization.py": {
+      "release_sha256": "d2c7c22fa61228450dde95255dc54a282dc98c98cdc9de6b22008022b8aadb09",
+      "source_sha256": "d2c7c22fa61228450dde95255dc54a282dc98c98cdc9de6b22008022b8aadb09"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/datasets.py": {
+      "release_sha256": "1353f6937602636cf75737c6bfe3fec5a9dc86919f7c96ff97c59062892c488d",
+      "source_sha256": "1353f6937602636cf75737c6bfe3fec5a9dc86919f7c96ff97c59062892c488d"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/__init__.py": {
+      "release_sha256": "367ebbcbaa8f75e022357772cb543f842fb43249d20ca3d4ea2d81ff5e4aa24f",
+      "source_sha256": "367ebbcbaa8f75e022357772cb543f842fb43249d20ca3d4ea2d81ff5e4aa24f"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/gemma_8bit.py": {
+      "release_sha256": "f26508c4cacfa7af6a26b4c5554ef3f239e6a638462f7ac673d3dcbc6afb27b0",
+      "source_sha256": "f26508c4cacfa7af6a26b4c5554ef3f239e6a638462f7ac673d3dcbc6afb27b0"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/utils.py": {
+      "release_sha256": "b389f3cd370909924a02945fdf90946c22c8021add32c7528bbcacf695353976",
+      "source_sha256": "b389f3cd370909924a02945fdf90946c22c8021add32c7528bbcacf695353976"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/gpu_utils.py": {
+      "release_sha256": "8a65b83aaab6861f2f6a948f82d658212bb68a8cb754d77f86af999c7faaa0a0",
+      "source_sha256": "8a65b83aaab6861f2f6a948f82d658212bb68a8cb754d77f86af999c7faaa0a0"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/captioning.py": {
+      "release_sha256": "989e438e6d66b4a6b7ee590b9830a796b7f9b5627611112825b486d832d93831",
+      "source_sha256": "989e438e6d66b4a6b7ee590b9830a796b7f9b5627611112825b486d832d93831"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/model_loader.py": {
+      "release_sha256": "3c5eb31641a933b0b84158370ea350ed4aefa58b2f4d357c0fc070f09783617e",
+      "source_sha256": "3c5eb31641a933b0b84158370ea350ed4aefa58b2f4d357c0fc070f09783617e"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/config_display.py": {
+      "release_sha256": "0ff0d41aff7937c3d8561941cfafb1416813d3a75258c193f15d31ddddc7ae68",
+      "source_sha256": "0ff0d41aff7937c3d8561941cfafb1416813d3a75258c193f15d31ddddc7ae68"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/timestep_samplers.py": {
+      "release_sha256": "b259182c49cfb16a2180ea14ff1bbfe1005231377db54c1ae79fac7771f9942d",
+      "source_sha256": "b259182c49cfb16a2180ea14ff1bbfe1005231377db54c1ae79fac7771f9942d"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/trainer.py": {
+      "release_sha256": "16a8419f21e9b47aeaca57b2a025b77a478b44f07acee8f55c06dc44ed89d2a1",
+      "source_sha256": "28541f0c48fa9d6f1c47c0a0cb6cb93f59f3e270e3777c72f64fe07a26bb5e81"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/progress.py": {
+      "release_sha256": "23b2fe31bd962e64ca9220b9bc0fcbae41e98dcdcec6176daed34a5a7cd484fc",
+      "source_sha256": "23b2fe31bd962e64ca9220b9bc0fcbae41e98dcdcec6176daed34a5a7cd484fc"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/training_state.py": {
+      "release_sha256": "16bc7db5be8b2b378506eae972570f2f603710cde72568fd011b7f9d87b8452b",
+      "source_sha256": "16bc7db5be8b2b378506eae972570f2f603710cde72568fd011b7f9d87b8452b"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/training_strategies/text_to_video.py": {
+      "release_sha256": "a5ad980c084a913dec01ecd8b731e4fb1d2220a4a0d165685bfec49cac960dee",
+      "source_sha256": "a5ad980c084a913dec01ecd8b731e4fb1d2220a4a0d165685bfec49cac960dee"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/training_strategies/base_strategy.py": {
+      "release_sha256": "d71bb9a922eedef6d10bfb25bda9e73fe41095f36fa8f62047700852b827b837",
+      "source_sha256": "d71bb9a922eedef6d10bfb25bda9e73fe41095f36fa8f62047700852b827b837"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/training_strategies/__init__.py": {
+      "release_sha256": "26ea46a2550673527554ce996228da2b0b168464cdcc377ffd0fc27b76f86cba",
+      "source_sha256": "26ea46a2550673527554ce996228da2b0b168464cdcc377ffd0fc27b76f86cba"
+    },
+    "vendor/ltx/ltx-trainer/src/ltx_trainer/training_strategies/video_to_video.py": {
+      "release_sha256": "8a3c0a680b2d86c238f441efebe02025ff935d47844e86c9c3c08d095f3a75f9",
+      "source_sha256": "8a3c0a680b2d86c238f441efebe02025ff935d47844e86c9c3c08d095f3a75f9"
+    },
+    "vendor/ltx/ltx-pipelines/LICENSE": {
+      "release_sha256": "7c8ef302fa1444a3a5650c2dfa09c6927a52b233202431023abb32519f354397",
+      "source_sha256": null
+    },
+    "vendor/ltx/ltx-pipelines/pyproject.toml": {
+      "release_sha256": "077653d77e7ac3d540a7d5033c8881b49de99199a8c18f04fae82881189f8087",
+      "source_sha256": "077653d77e7ac3d540a7d5033c8881b49de99199a8c18f04fae82881189f8087"
+    },
+    "vendor/ltx/ltx-pipelines/README.md": {
+      "release_sha256": "cdd0d8a22cb5e63b2da5d0e1183157205c29e324d80778cb86917b3f4f7fe8e0",
+      "source_sha256": "cdd0d8a22cb5e63b2da5d0e1183157205c29e324d80778cb86917b3f4f7fe8e0"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/keyframe_interpolation.py": {
+      "release_sha256": "0e4c7d1f7b171ff61a9d62f92d4b879d6f1723a3905c76f8a7930749efc6a919",
+      "source_sha256": "0e4c7d1f7b171ff61a9d62f92d4b879d6f1723a3905c76f8a7930749efc6a919"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/ti2vid_one_stage.py": {
+      "release_sha256": "38d3a2abba49a02bd0026dfc4a7e970e94eaad11cdad08df7e2f9588ad1d9a1e",
+      "source_sha256": "38d3a2abba49a02bd0026dfc4a7e970e94eaad11cdad08df7e2f9588ad1d9a1e"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/ti2vid_two_stages_hq.py": {
+      "release_sha256": "b8a5453b37eaaee6987f32d3444731f2fe510d34f4a6006e9fed4354870b53e8",
+      "source_sha256": "b8a5453b37eaaee6987f32d3444731f2fe510d34f4a6006e9fed4354870b53e8"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/ti2vid_two_stages.py": {
+      "release_sha256": "cd96ff337950d6a000a238aea19bac0bc43e73167779df1b7f12936682e1da5f",
+      "source_sha256": "cd96ff337950d6a000a238aea19bac0bc43e73167779df1b7f12936682e1da5f"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/retake.py": {
+      "release_sha256": "c5c9f0fbe76f08a5f01bdf915c2e98be65fae6da14f8f1eac91bf0e5f8c67db2",
+      "source_sha256": "c5c9f0fbe76f08a5f01bdf915c2e98be65fae6da14f8f1eac91bf0e5f8c67db2"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/__init__.py": {
+      "release_sha256": "472936969b756eff193b3a9ff5adec31579e69513ae10500ad252682a5588c64",
+      "source_sha256": "472936969b756eff193b3a9ff5adec31579e69513ae10500ad252682a5588c64"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/ic_lora.py": {
+      "release_sha256": "19b95b0c31ac166bff28f46caddd6130dfc674f1340a65934648978680e1db22",
+      "source_sha256": "19b95b0c31ac166bff28f46caddd6130dfc674f1340a65934648978680e1db22"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/distilled.py": {
+      "release_sha256": "2aae751caa60534af1cbaaa093d3609a29622d0c09992cc1d720cdb7989c6ce7",
+      "source_sha256": "2aae751caa60534af1cbaaa093d3609a29622d0c09992cc1d720cdb7989c6ce7"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/hdr_ic_lora.py": {
+      "release_sha256": "ce65f4813a17c6804f7958123c5a5ce2bb6e93d6c4047f638b3d1d2bfd711661",
+      "source_sha256": "ce65f4813a17c6804f7958123c5a5ce2bb6e93d6c4047f638b3d1d2bfd711661"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/a2vid_two_stage.py": {
+      "release_sha256": "65704f7231a618bb35dc981ef73ac3f97f7a99ee5dfe371e900b22b31214af3a",
+      "source_sha256": "65704f7231a618bb35dc981ef73ac3f97f7a99ee5dfe371e900b22b31214af3a"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/constants.py": {
+      "release_sha256": "7dc9521afc8e8f90a68ed758b00fa198a2e751dc3f09a8f6ecc107e1b1a76d6b",
+      "source_sha256": "7dc9521afc8e8f90a68ed758b00fa198a2e751dc3f09a8f6ecc107e1b1a76d6b"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/__init__.py": {
+      "release_sha256": "6e98b2dab044086ec297e8a94d6285090acba7aff9d2dd14b577cd9ab6fcdc8a",
+      "source_sha256": "6e98b2dab044086ec297e8a94d6285090acba7aff9d2dd14b577cd9ab6fcdc8a"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/types.py": {
+      "release_sha256": "18090449625f164f81d488d566db028ffcfda321db7aba7332c75cb3ee3fa0ac",
+      "source_sha256": "18090449625f164f81d488d566db028ffcfda321db7aba7332c75cb3ee3fa0ac"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/denoisers.py": {
+      "release_sha256": "0998f4e863ecd87159dd0e4b1e9ca8864850b3f1adfc57ce04070ac19acceb33",
+      "source_sha256": "0998f4e863ecd87159dd0e4b1e9ca8864850b3f1adfc57ce04070ac19acceb33"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/res2s.py": {
+      "release_sha256": "c4c17d9a3fb9c656977c8610447eddf2a456692c8a1cac345c2547de1e5dd419",
+      "source_sha256": "c4c17d9a3fb9c656977c8610447eddf2a456692c8a1cac345c2547de1e5dd419"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/gpu_model.py": {
+      "release_sha256": "4e050a52bd224097c45d9e89d3a651f46ed6cacc022ec40fb087a40d22e97090",
+      "source_sha256": "4e050a52bd224097c45d9e89d3a651f46ed6cacc022ec40fb087a40d22e97090"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/args.py": {
+      "release_sha256": "9f8b9924512043e03a95b9bfe29265e672e6cc82b187a4c96965dd011ceea497",
+      "source_sha256": "9f8b9924512043e03a95b9bfe29265e672e6cc82b187a4c96965dd011ceea497"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/media_io.py": {
+      "release_sha256": "42a8f1076fe21aab23603d30e037dbdfd69157eab3f3fc61752c31071e8a3bf7",
+      "source_sha256": "42a8f1076fe21aab23603d30e037dbdfd69157eab3f3fc61752c31071e8a3bf7"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/blocks.py": {
+      "release_sha256": "9fc68cffd598cfe2db6118adbf2554935e2704fcafc108076b6634de9f775dcf",
+      "source_sha256": "9fc68cffd598cfe2db6118adbf2554935e2704fcafc108076b6634de9f775dcf"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/helpers.py": {
+      "release_sha256": "2565a585e4edf2b846d247dd553381ff1c07d399e711c30ce5bb042d7288c8c9",
+      "source_sha256": "2565a585e4edf2b846d247dd553381ff1c07d399e711c30ce5bb042d7288c8c9"
+    },
+    "vendor/ltx/ltx-pipelines/src/ltx_pipelines/utils/samplers.py": {
+      "release_sha256": "7cb9d2035b3dd7517f29177e529f61d754ef89f070e32cd23626310c0bc4a31c",
+      "source_sha256": "7cb9d2035b3dd7517f29177e529f61d754ef89f070e32cd23626310c0bc4a31c"
+    },
+    "vendor/ltx/ltx-core/LICENSE": {
+      "release_sha256": "7c8ef302fa1444a3a5650c2dfa09c6927a52b233202431023abb32519f354397",
+      "source_sha256": null
+    },
+    "vendor/ltx/ltx-core/pyproject.toml": {
+      "release_sha256": "d71fd50526e6d4050c210ff843c4d88bbb9b7c20fdf4f6452ac168d603074788",
+      "source_sha256": "5275c441b5dcda7a89ad4013722a824e2a23ce93e016b281fe20dd2d0bceeb96"
+    },
+    "vendor/ltx/ltx-core/README.md": {
+      "release_sha256": "ac8f390ad9d8462d26c1c3669bcaffcba8a3e18b0e17cdfe38e759797a4d231a",
+      "source_sha256": "ac8f390ad9d8462d26c1c3669bcaffcba8a3e18b0e17cdfe38e759797a4d231a"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/tools.py": {
+      "release_sha256": "af125b03a369db2e04e6eb5a4ab62806c8d4da2d98376da9c4a41dd1c5ab3831",
+      "source_sha256": "af125b03a369db2e04e6eb5a4ab62806c8d4da2d98376da9c4a41dd1c5ab3831"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/modality_tiling.py": {
+      "release_sha256": "640d3cac2d45003e613d5d7eecc51bca9e809f30174b884b2c14b865f397be8f",
+      "source_sha256": "640d3cac2d45003e613d5d7eecc51bca9e809f30174b884b2c14b865f397be8f"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/__init__.py": {
+      "release_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/types.py": {
+      "release_sha256": "9ffe53c83caff7c401f958ea773d19610143b587dd1887d270b4efdafba28ff4",
+      "source_sha256": "9ffe53c83caff7c401f958ea773d19610143b587dd1887d270b4efdafba28ff4"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/batch_split.py": {
+      "release_sha256": "d0cabf9629a6474a3253565057320eb29b01cda8624f208fc4bc4447fbb67df2",
+      "source_sha256": "d0cabf9629a6474a3253565057320eb29b01cda8624f208fc4bc4447fbb67df2"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/utils.py": {
+      "release_sha256": "d4acb090aa380165e47739ec5c9dc89d58e9ab2b20e7db06c45c1c7554ab4810",
+      "source_sha256": "d4acb090aa380165e47739ec5c9dc89d58e9ab2b20e7db06c45c1c7554ab4810"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/tiling.py": {
+      "release_sha256": "2acd4b57523d3bd06c83aea3ebbf6b01fc5a0892db3e2825952bfb2df8a33af8",
+      "source_sha256": "2acd4b57523d3bd06c83aea3ebbf6b01fc5a0892db3e2825952bfb2df8a33af8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/hdr.py": {
+      "release_sha256": "e70d7b0fa071bfca9ed4f450566ce5afc8937f6eb58d9bee758d43d5c109d54f",
+      "source_sha256": "e70d7b0fa071bfca9ed4f450566ce5afc8937f6eb58d9bee758d43d5c109d54f"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/__init__.py": {
+      "release_sha256": "c2d22b6df4c2298cdd872ded0636c4c710e7b52a638eac7df4bee330c085cc16",
+      "source_sha256": "c2d22b6df4c2298cdd872ded0636c4c710e7b52a638eac7df4bee330c085cc16"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/embeddings_processor.py": {
+      "release_sha256": "9353e27d3e70d30b1686096ba95ecc42a2eac3c354a2b561ee34f710f8412c8c",
+      "source_sha256": "9353e27d3e70d30b1686096ba95ecc42a2eac3c354a2b561ee34f710f8412c8c"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/config.py": {
+      "release_sha256": "872886f10c0314ad7872c16b9c1a5df048589fa28b8937b5e32e2c1376963fef",
+      "source_sha256": "872886f10c0314ad7872c16b9c1a5df048589fa28b8937b5e32e2c1376963fef"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/__init__.py": {
+      "release_sha256": "bd71e87ee57ba89ecaa1c9434a640ac49f8ca9db1886f182119d62fcb97e54ce",
+      "source_sha256": "bd71e87ee57ba89ecaa1c9434a640ac49f8ca9db1886f182119d62fcb97e54ce"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/tokenizer.py": {
+      "release_sha256": "a571a44241f0826c5646ba0ed1504937cded0e73892e707770dfd832c2441457",
+      "source_sha256": "a571a44241f0826c5646ba0ed1504937cded0e73892e707770dfd832c2441457"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/feature_extractor.py": {
+      "release_sha256": "57f05094914c43134314f7c509e0b041d321fac39b04c24ce7a956a2e21b1543",
+      "source_sha256": "57f05094914c43134314f7c509e0b041d321fac39b04c24ce7a956a2e21b1543"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/embeddings_connector.py": {
+      "release_sha256": "e86b0dd3b09b391eb3aee6629c85c3494d54758513cae9e9faf0d31b02317839",
+      "source_sha256": "e86b0dd3b09b391eb3aee6629c85c3494d54758513cae9e9faf0d31b02317839"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/encoders/encoder_configurator.py": {
+      "release_sha256": "0bd43b5978a92d2ca07e98483f79d2a6f046691964912b77262de7d1db28cdf7",
+      "source_sha256": "0bd43b5978a92d2ca07e98483f79d2a6f046691964912b77262de7d1db28cdf7"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/encoders/base_encoder.py": {
+      "release_sha256": "be97c98ff8ff59b29e6fd9e272c0ae6543fdc2e545613a33fe5f8096df479dc5",
+      "source_sha256": "be97c98ff8ff59b29e6fd9e272c0ae6543fdc2e545613a33fe5f8096df479dc5"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/encoders/prompts/gemma_t2v_system_prompt.txt": {
+      "release_sha256": "0f98f02f9fffae27ee3f576685d6d9f9ef13194a0c2068aacdd97f86ea96efd2",
+      "source_sha256": "0f98f02f9fffae27ee3f576685d6d9f9ef13194a0c2068aacdd97f86ea96efd2"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/text_encoders/gemma/encoders/prompts/gemma_i2v_system_prompt.txt": {
+      "release_sha256": "dbba877a41e60f9a3de152be953164b7611d7951c19713022e64d6c08e7c8766",
+      "source_sha256": "dbba877a41e60f9a3de152be953164b7611d7951c19713022e64d6c08e7c8766"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/guidance/perturbations.py": {
+      "release_sha256": "a78a5b105e8fbbf4bcd793572997f70d134adae55745f3ef1db4e0763168a820",
+      "source_sha256": "a78a5b105e8fbbf4bcd793572997f70d134adae55745f3ef1db4e0763168a820"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/guidance/__init__.py": {
+      "release_sha256": "87d78713485160abab95edb4eae52a4a65d037e1f4ab26369fa228ef4e8b294e",
+      "source_sha256": "87d78713485160abab95edb4eae52a4a65d037e1f4ab26369fa228ef4e8b294e"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/__init__.py": {
+      "release_sha256": "3578950f1ad0e341bfec17e5b233f27566fc0ec6ea2ae8abd47bd1b1f2f1b5ea",
+      "source_sha256": "3578950f1ad0e341bfec17e5b233f27566fc0ec6ea2ae8abd47bd1b1f2f1b5ea"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/exceptions.py": {
+      "release_sha256": "fb618772f349090b17cee84e28f862a42b5273b2da2e9f50f94c9a44692c0585",
+      "source_sha256": "fb618772f349090b17cee84e28f862a42b5273b2da2e9f50f94c9a44692c0585"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/item.py": {
+      "release_sha256": "0b081dcbb0050dc5e56e8dc89bc5732f6abcf2bbb16ad6f4711c9314862d8509",
+      "source_sha256": "0b081dcbb0050dc5e56e8dc89bc5732f6abcf2bbb16ad6f4711c9314862d8509"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/mask_utils.py": {
+      "release_sha256": "2f401b1ec81dd56646d9ead6f1bbb08def409976761d7a743c7d2fa11b01e6a3",
+      "source_sha256": "2f401b1ec81dd56646d9ead6f1bbb08def409976761d7a743c7d2fa11b01e6a3"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/keyframe_cond.py": {
+      "release_sha256": "abb42b0c2fc7aed98f8ed083c29e42b51897ff022bdda1ea56bcc931e0883659",
+      "source_sha256": "abb42b0c2fc7aed98f8ed083c29e42b51897ff022bdda1ea56bcc931e0883659"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/__init__.py": {
+      "release_sha256": "ab76085b0ad0330d89b1d02666f4c0bd2ff508ecab1e845ca716180fb5a7e441",
+      "source_sha256": "ab76085b0ad0330d89b1d02666f4c0bd2ff508ecab1e845ca716180fb5a7e441"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/attention_strength_wrapper.py": {
+      "release_sha256": "370279deb618d63d7bdf3d71e6b83fa6fcbdc071cb5d631a51f767c1f4d5dcc6",
+      "source_sha256": "370279deb618d63d7bdf3d71e6b83fa6fcbdc071cb5d631a51f767c1f4d5dcc6"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/noise_mask_cond.py": {
+      "release_sha256": "9eb20e1d5c7a32a87b3f7233420a4a8537c688d56042339a93dc043540bf6bbc",
+      "source_sha256": "9eb20e1d5c7a32a87b3f7233420a4a8537c688d56042339a93dc043540bf6bbc"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/reference_video_cond.py": {
+      "release_sha256": "ce61121ec2ffd22dca7a8f14d1c490387f68c76ea012f668892bb6863ee9503b",
+      "source_sha256": "ce61121ec2ffd22dca7a8f14d1c490387f68c76ea012f668892bb6863ee9503b"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/conditioning/types/latent_cond.py": {
+      "release_sha256": "96cb70f92cfdc934ace8432238aba7aaba1704feacec73b549269bacc1b4abeb",
+      "source_sha256": "96cb70f92cfdc934ace8432238aba7aaba1704feacec73b549269bacc1b4abeb"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/quantization/policy.py": {
+      "release_sha256": "3bc710654017eafb83174460e410caee0600bb424f599b2e135d0d249f55ca65",
+      "source_sha256": "3bc710654017eafb83174460e410caee0600bb424f599b2e135d0d249f55ca65"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/quantization/__init__.py": {
+      "release_sha256": "4e8dd9f754ababd30ecaf4d81e1adc3747e6d17cc60ae26ad84e1f5a09d8d84b",
+      "source_sha256": "4e8dd9f754ababd30ecaf4d81e1adc3747e6d17cc60ae26ad84e1f5a09d8d84b"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/quantization/fp8_scaled_mm.py": {
+      "release_sha256": "7ba65cc70cf22b61aec905efa5a38636e66b898ad27836350f416e958d6e5ed4",
+      "source_sha256": "7ba65cc70cf22b61aec905efa5a38636e66b898ad27836350f416e958d6e5ed4"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/quantization/fp8_cast.py": {
+      "release_sha256": "aeb3dd41dfeee3bacf6d68286dd47c3ec6550cc71034c468d00dbcb4b05b549a",
+      "source_sha256": "aeb3dd41dfeee3bacf6d68286dd47c3ec6550cc71034c468d00dbcb4b05b549a"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/protocols.py": {
+      "release_sha256": "d1d79c9507c57b786ff752aedc8fc988b24895ef81eb95f31506cdcb8253dbc3",
+      "source_sha256": "d1d79c9507c57b786ff752aedc8fc988b24895ef81eb95f31506cdcb8253dbc3"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/__init__.py": {
+      "release_sha256": "319cdb78afb9d95413d0da0cd4c96afeb1b4dd3d1f4cf6aa30c838f03bccb393",
+      "source_sha256": "319cdb78afb9d95413d0da0cd4c96afeb1b4dd3d1f4cf6aa30c838f03bccb393"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/noisers.py": {
+      "release_sha256": "b7764741bba285c5d6aa1c6045ee6fddda20f19ef177ca7ebb882fefa07e848d",
+      "source_sha256": "b7764741bba285c5d6aa1c6045ee6fddda20f19ef177ca7ebb882fefa07e848d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/patchifiers.py": {
+      "release_sha256": "65ae83be774f1c10dbda5de16891d2a2554207da27e9bd1017468cdc39b4a07d",
+      "source_sha256": "65ae83be774f1c10dbda5de16891d2a2554207da27e9bd1017468cdc39b4a07d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/guiders.py": {
+      "release_sha256": "21f41fb77fcea2567ddcc833a8a757f8c6bcf794d53263c0b8d48ad7821d5069",
+      "source_sha256": "21f41fb77fcea2567ddcc833a8a757f8c6bcf794d53263c0b8d48ad7821d5069"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/diffusion_steps.py": {
+      "release_sha256": "18baaea797522b04a773a5b320053a2613a18d5f369493daae8d7ff03d5a19a1",
+      "source_sha256": "18baaea797522b04a773a5b320053a2613a18d5f369493daae8d7ff03d5a19a1"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/components/schedulers.py": {
+      "release_sha256": "ca318b9e9d0e3166e7085b8abf1950a2851790f9427bfdcb8e825cc6a8d06be4",
+      "source_sha256": "ca318b9e9d0e3166e7085b8abf1950a2851790f9427bfdcb8e825cc6a8d06be4"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/sd_ops.py": {
+      "release_sha256": "4a718a414cecbe845d3431adc2dd7a0a31fcfacc43058347ba3f9702c5271f48",
+      "source_sha256": "4a718a414cecbe845d3431adc2dd7a0a31fcfacc43058347ba3f9702c5271f48"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/fuse_loras.py": {
+      "release_sha256": "9a343301c3177c86c051dae49c70ebf7b80e2836e9ec0703633e115e3ac477bb",
+      "source_sha256": "9a343301c3177c86c051dae49c70ebf7b80e2836e9ec0703633e115e3ac477bb"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/primitives.py": {
+      "release_sha256": "a325ab379d839f42fe1a5c01f8088f28cd4bd235b9be8c225bfdf069a8bb3fd9",
+      "source_sha256": "a325ab379d839f42fe1a5c01f8088f28cd4bd235b9be8c225bfdf069a8bb3fd9"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/registry.py": {
+      "release_sha256": "fc61a22fc6644d9b5e7a0c946993c74c58e89779a3089c94381addb3237c7d8c",
+      "source_sha256": "fc61a22fc6644d9b5e7a0c946993c74c58e89779a3089c94381addb3237c7d8c"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/__init__.py": {
+      "release_sha256": "556bf46a4479ab45d37a12146fe34f174a4f49037d05cf04053afbcd010a7cf1",
+      "source_sha256": "556bf46a4479ab45d37a12146fe34f174a4f49037d05cf04053afbcd010a7cf1"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/sft_loader.py": {
+      "release_sha256": "66999542a48e4899cf6dbe04ef490f5fe170d6c8e9034ad08447a62da4b55759",
+      "source_sha256": "66999542a48e4899cf6dbe04ef490f5fe170d6c8e9034ad08447a62da4b55759"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/module_ops.py": {
+      "release_sha256": "70f4a23a285fd174ddeec90580d0f73322f51ea72c54a40a57a1c99911196db8",
+      "source_sha256": "70f4a23a285fd174ddeec90580d0f73322f51ea72c54a40a57a1c99911196db8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/kernels.py": {
+      "release_sha256": "6bf2fbbdb066308efe33ea5b0bbd3f6ca2fdeea68edb903210feb1524bb7f134",
+      "source_sha256": "6bf2fbbdb066308efe33ea5b0bbd3f6ca2fdeea68edb903210feb1524bb7f134"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/helpers.py": {
+      "release_sha256": "f41bb594f2ea85a0a3c0f99019751f756ea17df0a2412e34cff37c6e3bbc29f1",
+      "source_sha256": "f41bb594f2ea85a0a3c0f99019751f756ea17df0a2412e34cff37c6e3bbc29f1"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/loader/single_gpu_model_builder.py": {
+      "release_sha256": "51d9b9fa0479a89df1f3c77112d99e242fb2f92b69b3c61d5bb6c010511c0b5d",
+      "source_sha256": "51d9b9fa0479a89df1f3c77112d99e242fb2f92b69b3c61d5bb6c010511c0b5d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/disk.py": {
+      "release_sha256": "58cffd777b664eb673699c7c6285f32bf2affbf5d2bdf4cce7110b83e4023fc0",
+      "source_sha256": "58cffd777b664eb673699c7c6285f32bf2affbf5d2bdf4cce7110b83e4023fc0"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/wrapper.py": {
+      "release_sha256": "6b0c1d0f76de3e94c007f0d473d17dcf592b35bd42424147d2ab618d343aceba",
+      "source_sha256": "6b0c1d0f76de3e94c007f0d473d17dcf592b35bd42424147d2ab618d343aceba"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/provider.py": {
+      "release_sha256": "972551637d00662154f67e7ed3724302e48cf3f6dcc863e5111b5e37a1af6a6e",
+      "source_sha256": "972551637d00662154f67e7ed3724302e48cf3f6dcc863e5111b5e37a1af6a6e"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/__init__.py": {
+      "release_sha256": "a668cb38c57cc957b4647a7c3a7c31193593000d40b7392c1860e146c2975ed8",
+      "source_sha256": "a668cb38c57cc957b4647a7c3a7c31193593000d40b7392c1860e146c2975ed8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/builder.py": {
+      "release_sha256": "05c9438603ceb2d7fb5d6d317c684eef50df2a36ca245e1540283d52c1f70a3a",
+      "source_sha256": "05c9438603ceb2d7fb5d6d317c684eef50df2a36ca245e1540283d52c1f70a3a"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/utils.py": {
+      "release_sha256": "db4e32b17e1a42e46b4e36ca35710569f64a81a51fcdb841146915c485baa57c",
+      "source_sha256": "db4e32b17e1a42e46b4e36ca35710569f64a81a51fcdb841146915c485baa57c"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/pool.py": {
+      "release_sha256": "b7b7314c2fd63fad1ce10dc77a48751b35dc8eabcf87701db2a32200ac82059f",
+      "source_sha256": "b7b7314c2fd63fad1ce10dc77a48751b35dc8eabcf87701db2a32200ac82059f"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/block_streaming/source.py": {
+      "release_sha256": "aa41f890a447865c88ae1fb1a227f80d53a7d647d081989bbf4f1342e8266ef8",
+      "source_sha256": "aa41f890a447865c88ae1fb1a227f80d53a7d647d081989bbf4f1342e8266ef8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/__init__.py": {
+      "release_sha256": "1403e9f983f414b7f8428410e6c197082ecd1d9fcb9b2dec3326be099c078b5c",
+      "source_sha256": "1403e9f983f414b7f8428410e6c197082ecd1d9fcb9b2dec3326be099c078b5c"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/model_protocol.py": {
+      "release_sha256": "6722def2769fd92a79e5e31b6846085688cfefdcca8cbfe1b95963f79f1c6dc0",
+      "source_sha256": "6722def2769fd92a79e5e31b6846085688cfefdcca8cbfe1b95963f79f1c6dc0"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/model_configurator.py": {
+      "release_sha256": "82bafc186ce19dd97ce54c331ee67a8f4a63f69d3587969a403472120c10370d",
+      "source_sha256": "82bafc186ce19dd97ce54c331ee67a8f4a63f69d3587969a403472120c10370d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/attention.py": {
+      "release_sha256": "4507a46fdbf48f75d0cba99def38cb804086255fa902174b763641f65d424abb",
+      "source_sha256": "4507a46fdbf48f75d0cba99def38cb804086255fa902174b763641f65d424abb"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/gelu_approx.py": {
+      "release_sha256": "411cda521697663f14142fa7b3108cdc43bcc9392f5c8995e5b154a880cab8d8",
+      "source_sha256": "411cda521697663f14142fa7b3108cdc43bcc9392f5c8995e5b154a880cab8d8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/text_projection.py": {
+      "release_sha256": "989cd23bfd6491328625a5850f8212afda855418570f1059b20377415b8b2e7a",
+      "source_sha256": "989cd23bfd6491328625a5850f8212afda855418570f1059b20377415b8b2e7a"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/feed_forward.py": {
+      "release_sha256": "e2616cd5d64a01c2429d193426a7ca6122caa00de66208175c80551ac0bed9bb",
+      "source_sha256": "e2616cd5d64a01c2429d193426a7ca6122caa00de66208175c80551ac0bed9bb"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/__init__.py": {
+      "release_sha256": "870d22c64a7e7590d547249ddb8cf43b3feb1eebbe45768de44f1d37b34f39b1",
+      "source_sha256": "870d22c64a7e7590d547249ddb8cf43b3feb1eebbe45768de44f1d37b34f39b1"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/model.py": {
+      "release_sha256": "f04cb0ed09f038b0fff1ed5ddedec57a43c5d681fc96959a3d65aa01061bbb97",
+      "source_sha256": "f04cb0ed09f038b0fff1ed5ddedec57a43c5d681fc96959a3d65aa01061bbb97"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/modality.py": {
+      "release_sha256": "7e6228930bbb36f063421d1205a46e2d509103a17dd161631c9f98ecb4337450",
+      "source_sha256": "7e6228930bbb36f063421d1205a46e2d509103a17dd161631c9f98ecb4337450"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/transformer.py": {
+      "release_sha256": "4c4120c23248483eb6d47df4b90268365d5726ea810a617ab8efc2eb612dabc9",
+      "source_sha256": "4c4120c23248483eb6d47df4b90268365d5726ea810a617ab8efc2eb612dabc9"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/timestep_embedding.py": {
+      "release_sha256": "3a75ff5ef6231bed408f10279a4fb3f0b76c7b027ebaf0aae8c0255fb5338b97",
+      "source_sha256": "3a75ff5ef6231bed408f10279a4fb3f0b76c7b027ebaf0aae8c0255fb5338b97"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/rope.py": {
+      "release_sha256": "5829640c65338f7e6ac69528222108c3cf74bac617067497e8cda19b6e8ef871",
+      "source_sha256": "5829640c65338f7e6ac69528222108c3cf74bac617067497e8cda19b6e8ef871"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/adaln.py": {
+      "release_sha256": "87be8b1ec9b1395156d2e0f22834ed993af31d684198109d33e61c68f53cd065",
+      "source_sha256": "87be8b1ec9b1395156d2e0f22834ed993af31d684198109d33e61c68f53cd065"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/transformer_args.py": {
+      "release_sha256": "a638adbac68065cacbf4adecff4eb13c2fa42ef3b216a181435ec76246e12b40",
+      "source_sha256": "a638adbac68065cacbf4adecff4eb13c2fa42ef3b216a181435ec76246e12b40"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/transformer/compiling.py": {
+      "release_sha256": "888106afde1eee922abc0b992ba2f50e41895afa57a89cb3312338bf17d5c60d",
+      "source_sha256": "888106afde1eee922abc0b992ba2f50e41895afa57a89cb3312338bf17d5c60d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/model_configurator.py": {
+      "release_sha256": "144556893c1ced2f1a211bc41e19ab06362668ab2758c39b09c7a92c76f1437e",
+      "source_sha256": "144556893c1ced2f1a211bc41e19ab06362668ab2758c39b09c7a92c76f1437e"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/spatial_rational_resampler.py": {
+      "release_sha256": "7053d186f03c3905a0cf17da703df757e436f23b21271045eeca319a81bc15c7",
+      "source_sha256": "7053d186f03c3905a0cf17da703df757e436f23b21271045eeca319a81bc15c7"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/res_block.py": {
+      "release_sha256": "721bd9ba693081956951218bf09b13d293160f70cbf01d77fbff860c63cd161d",
+      "source_sha256": "721bd9ba693081956951218bf09b13d293160f70cbf01d77fbff860c63cd161d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/__init__.py": {
+      "release_sha256": "0b45fe1ac690abd8b60c626c6777649faa46bddb94052b9f308623e8e01bbe82",
+      "source_sha256": "0b45fe1ac690abd8b60c626c6777649faa46bddb94052b9f308623e8e01bbe82"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/model.py": {
+      "release_sha256": "bd20f50bae5c640b33dd481bf912003c88d7c0420933c9f87ab8349cd359328e",
+      "source_sha256": "bd20f50bae5c640b33dd481bf912003c88d7c0420933c9f87ab8349cd359328e"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/pixel_shuffle.py": {
+      "release_sha256": "b5d7f2848ee36b7d11eb1d7db9dd924ba8bc8cbe7a74376b51924216653916d8",
+      "source_sha256": "b5d7f2848ee36b7d11eb1d7db9dd924ba8bc8cbe7a74376b51924216653916d8"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/upsampler/blur_downsample.py": {
+      "release_sha256": "e0a33bee6f7e747b23894217f8c5eb37abfd76044001d80b5e5b6dd0a5d58107",
+      "source_sha256": "e0a33bee6f7e747b23894217f8c5eb37abfd76044001d80b5e5b6dd0a5d58107"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/common/__init__.py": {
+      "release_sha256": "8b04d2684dd4e483ae35d08dc475c664a4ca6bdea44d5723c4ffa5e7b0083f70",
+      "source_sha256": "8b04d2684dd4e483ae35d08dc475c664a4ca6bdea44d5723c4ffa5e7b0083f70"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/common/normalization.py": {
+      "release_sha256": "e0cc7179f1e00d8a517c8c8a61ee0f2f8dd6476fe21c69175b9fd57bc35e840b",
+      "source_sha256": "e0cc7179f1e00d8a517c8c8a61ee0f2f8dd6476fe21c69175b9fd57bc35e840b"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/model_configurator.py": {
+      "release_sha256": "18a156c81e8a496682d0a41753809bb55c3532f7d3aae6c0562964c56661c65b",
+      "source_sha256": "18a156c81e8a496682d0a41753809bb55c3532f7d3aae6c0562964c56661c65b"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/vocoder.py": {
+      "release_sha256": "40f4577350392eeef38752b50ed2c2062c7404d3164f291c3c2694aff9e69975",
+      "source_sha256": "40f4577350392eeef38752b50ed2c2062c7404d3164f291c3c2694aff9e69975"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/attention.py": {
+      "release_sha256": "8e6d04197b2d92f409e555261eca7be1c6fe177d78c80d3c806d44a2d41d7918",
+      "source_sha256": "8e6d04197b2d92f409e555261eca7be1c6fe177d78c80d3c806d44a2d41d7918"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/downsample.py": {
+      "release_sha256": "9835e1b0b55463a2b9edc49fb73e628ab303d37cb714c32bc6db10436f8531aa",
+      "source_sha256": "9835e1b0b55463a2b9edc49fb73e628ab303d37cb714c32bc6db10436f8531aa"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/causal_conv_2d.py": {
+      "release_sha256": "739a4793d9418df48b440b2820decbc95ad4a5d8aa878cc8a65a8fc5d1c4317c",
+      "source_sha256": "739a4793d9418df48b440b2820decbc95ad4a5d8aa878cc8a65a8fc5d1c4317c"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/__init__.py": {
+      "release_sha256": "3741027ec23edb22148eb939b3f2343bacb3b153d807e153f344d1f6e5a2ea44",
+      "source_sha256": "3741027ec23edb22148eb939b3f2343bacb3b153d807e153f344d1f6e5a2ea44"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/upsample.py": {
+      "release_sha256": "40dea5e410aa17eb1c070d42a2b13d3da010beef5823170f5549af4068607c5f",
+      "source_sha256": "40dea5e410aa17eb1c070d42a2b13d3da010beef5823170f5549af4068607c5f"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/ops.py": {
+      "release_sha256": "5897dd6089e3f0dc7192f36d6bdba09267bed01e55a744aeb15ed605a7311478",
+      "source_sha256": "5897dd6089e3f0dc7192f36d6bdba09267bed01e55a744aeb15ed605a7311478"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/resnet.py": {
+      "release_sha256": "00e571dd7f78ba455d94686b8cf1c8610cf24da09167a62fb2e2c4e3d8117c0e",
+      "source_sha256": "00e571dd7f78ba455d94686b8cf1c8610cf24da09167a62fb2e2c4e3d8117c0e"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/audio_vae.py": {
+      "release_sha256": "61045a649458b8b4987dfd3360c5e36b7d112c86ad594157b2b95f09f38ba0bc",
+      "source_sha256": "61045a649458b8b4987dfd3360c5e36b7d112c86ad594157b2b95f09f38ba0bc"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/audio_vae/causality_axis.py": {
+      "release_sha256": "3d37e5bc06ed13c689c822efd25bc8a4743ea2919281cbb0780623a4b3c752a9",
+      "source_sha256": "3d37e5bc06ed13c689c822efd25bc8a4743ea2919281cbb0780623a4b3c752a9"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/model_configurator.py": {
+      "release_sha256": "4f2360b7d7d3ab70b98c512358c33057cd2c3bf978e6c5867dacfb3ebdabf6fd",
+      "source_sha256": "4f2360b7d7d3ab70b98c512358c33057cd2c3bf978e6c5867dacfb3ebdabf6fd"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/enums.py": {
+      "release_sha256": "9e9f9fc83f0f76ab1022576a52c65b5ba8dc99f5ad872e7de372333479d3bedd",
+      "source_sha256": "9e9f9fc83f0f76ab1022576a52c65b5ba8dc99f5ad872e7de372333479d3bedd"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/convolution.py": {
+      "release_sha256": "593eb8ab8e7290a25f665f3088a2f67c3583ce8ce6c56912b2a61d4be170e060",
+      "source_sha256": "593eb8ab8e7290a25f665f3088a2f67c3583ce8ce6c56912b2a61d4be170e060"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/video_vae.py": {
+      "release_sha256": "34a8124bd543b07be8d8cceb71d2274bd74471bf685f7a6c4ed5b97a173c4697",
+      "source_sha256": "34a8124bd543b07be8d8cceb71d2274bd74471bf685f7a6c4ed5b97a173c4697"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/__init__.py": {
+      "release_sha256": "89f1fb2dae116f36677f34a715d8fed8f0dd681d42ec04976115892a828180a6",
+      "source_sha256": "89f1fb2dae116f36677f34a715d8fed8f0dd681d42ec04976115892a828180a6"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/ops.py": {
+      "release_sha256": "c1e0dbd37bf9131d2f2589d4d712e4224de067fb0b9d370424c2449dded6e02d",
+      "source_sha256": "c1e0dbd37bf9131d2f2589d4d712e4224de067fb0b9d370424c2449dded6e02d"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/resnet.py": {
+      "release_sha256": "347924a483610c3fb66da2dc8dd2d9ed323cb6b8fe8d43b44f587323e1a7b852",
+      "source_sha256": "347924a483610c3fb66da2dc8dd2d9ed323cb6b8fe8d43b44f587323e1a7b852"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/sampling.py": {
+      "release_sha256": "1dea756da9269d1552c0659c63cb88d960d957e7b54605f762113497aea0a614",
+      "source_sha256": "1dea756da9269d1552c0659c63cb88d960d957e7b54605f762113497aea0a614"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/tiling.py": {
+      "release_sha256": "91dca0c9ee355b93cd2b29926b1ffd8513fcb9a2ee4a03bbf8adc00a5aab4727",
+      "source_sha256": "91dca0c9ee355b93cd2b29926b1ffd8513fcb9a2ee4a03bbf8adc00a5aab4727"
+    },
+    "vendor/ltx/ltx-core/src/ltx_core/model/video_vae/normalization.py": {
+      "release_sha256": "f89acdf4e98d01c343b4891e31b2be83a4cc5c148b1a8bc1eb5e07d5b717c8d9",
+      "source_sha256": "f89acdf4e98d01c343b4891e31b2be83a4cc5c148b1a8bc1eb5e07d5b717c8d9"
+    },
+    "src/rbi/dwpose/util.py": {
+      "release_sha256": "8ab630f888e94912f12aad1928c4e0171587a4c8ed213bd33231bbba58b9d893"
+    },
+    "src/rbi/dwpose/__init__.py": {
+      "release_sha256": "f84d59ac9acf21571d241799589c862cd99ec7aaea5e137d90ee96f2456880f8"
+    },
+    "src/rbi/dwpose/draw_style.py": {
+      "release_sha256": "e467396793045c5f2e51cb38b082bde57c92974de0fa0706f5e613bbca5e3b62"
+    },
+    "src/rbi/dwpose/onnxpose.py": {
+      "release_sha256": "2a80d1f7f9056fc78db93f1c7310efb6657a43c6486d1e78f5b1241812beaa49"
+    },
+    "src/rbi/dwpose/onnxdet.py": {
+      "release_sha256": "a0f0bf89f546851c1dc7a0a15d2b94701f9a7ada92e87eb9488a177f6c3c9302"
+    },
+    "src/rbi/dwpose/wholebody.py": {
+      "release_sha256": "18f9f20a40ddea2f33611658331677d2b059ffb0e64c3601fd301cb5ef94fb22"
+    }
+  }
+}

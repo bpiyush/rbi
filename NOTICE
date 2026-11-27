@@ -1,0 +1,26 @@
+Recognition-by-Imagination
+Piyush Bagad, Makarand Tapaswi, Andrew Zisserman
+
+Built with LTX-2 by Lightricks. The LTX backend and its derivatives, including
+this project's inference pipeline and LoRA weights, are subject to the complete
+LTX-2 Community License in LICENSE, including its use restrictions.
+
+vendor/ltx contains selected source packages from the authors' LTX-2 working
+repository at commit ddd887cd0eb8f6bb6a171c552a8da408ec311082. The unused
+TensorRT/xformers extras were removed from ltx-core's package metadata to allow
+one reproducible environment. The trainer checkpoint retention method also deduplicates repeated save paths;
+see the marked change in trainer.py. Other implementation files are retained.
+
+src/rbi/dwpose comes from JohanssonBench commit
+05ef1a35fb6c4c8e2d393cfa58f50b15cf610bbb (before the NTU production extraction).
+It contains adaptations of VideoX-Fun's DWPose implementation (Apache-2.0),
+with the original OpenPose/ControlNet lineage notices retained in source.
+The release bounds ONNX CPU threads for Slurm cpusets in wholebody.py.
+See licenses/VideoX-Fun-Apache-2.0.txt.
+Source: https://github.com/aigc-apps/VideoX-Fun
+Weights: https://huggingface.co/yzd-v/DWPose
+
+The fixed crop geometry and person detector are extracted from JohanssonBench
+(MIT, copyright Piyush Bagad); see licenses/JohanssonBench-MIT.txt.
+Dataset media and third-party model weights retain their own terms. This
+repository does not distribute NTU RGB videos or Gemma model weights.

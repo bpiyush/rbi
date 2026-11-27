@@ -1,0 +1,10 @@
+{
+  "filename": "two-people.mp4",
+  "description": "Two-person Johansson keypoint input, already published on the RBI project page",
+  "url": "https://bpiyush.github.io/johansson/assets/qualitative/johansson-keypoints/jkp_rgb_20260818_021719_9c50b6a6/input.mp4",
+  "sha256": "4405e83ff8a809b4d5b56d83ec94cf1300e32071315b4a71e373c209ba4e6c58",
+  "width": 416,
+  "height": 256,
+  "fps": "25",
+  "frames": 145
+}

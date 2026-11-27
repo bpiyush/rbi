@@ -1,0 +1,61 @@
+---
+language: en
+license: other
+license_name: ltx-2-community
+license_link: LICENSE
+base_model:
+- Lightricks/LTX-2
+library_name: ltx-2
+tags:
+- video-to-video
+- lora
+- form-from-motion
+- action-recognition
+- recognition-by-imagination
+---
+# Recognition-by-Imagination: LTX-2 19B, NTU14K
+
+Piyush Bagad · Makarand Tapaswi · Andrew Zisserman
+
+[Project page](https://bpiyush.github.io/johansson/)
+
+This repository contains the step-3000 IC-LoRA adapter for **Recognition-by-Imagination: A Generative Approach to Form-from-Motion**. It converts Johansson body-keypoint videos into generated RGB video. The RGB output is an imagined realization of the motion, not a reconstruction of the original person's appearance or surroundings.
+
+## Checkpoint
+
+| Setting | Value |
+| --- | --- |
+| File | `rbi-ntu14k-step3000.safetensors` |
+| Training base | `Lightricks/LTX-2`, `ltx-2-19b-dev.safetensors` |
+| Inference base | `Lightricks/LTX-2`, `ltx-2-19b-distilled.safetensors` |
+| Training data | NTU14K split, 14,082 selected NTU RGB+keypoint pairs before preprocessing filters |
+| Rank / alpha | 64 / 64 |
+| Step | 3,000 |
+| Adapter metadata | `reference_downscale_factor=1` |
+| Precision | bfloat16 |
+| Bytes | 654443424 |
+| SHA-256 | `6a48d52fac77e12aec18efc34bd97f8f111f547e80253bd629998281006de279` |
+
+The adapter is not a complete base model. Inference also needs the distilled LTX-2 base and [Gemma 3 12B QAT unquantized](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized). Access to Gemma may require accepting its terms.
+
+## Inference recipe
+
+Use the accompanying RBI code release's `python -m rbi.download` and `python -m rbi.infer` commands. The code repository is currently being prepared; this card does not claim a public code URL before publication. `training-config.yaml` and `models.json` document the exact recipe and upstream model revisions.
+
+The paper configuration uses the distilled eight-step schedule, seed 42, stage one only, no audio, reference strength 1, and the following fixed prompt (spelling retained from training):
+
+> Observe the provided body keypoints and imagine a person(s) naturally performing the depicted movement. Full body visible, bright lightning, static camera.
+
+For NTU examples the original two-stage API receives width 512 and height 832. **Stage-one output is 256 × 416**, and the release CLI exposes those actual output dimensions. The conditioner resizes and center-crops the input to that canvas. Temporal length is padded by repeating the final frame to the next `8k+1`; the release trims that padding from the saved video. VAE decoding uses the default tiled configuration.
+
+The optional second upsampling stage is not part of this release recipe. This adapter was trained on the dev base; using distilled weights at inference is intentional.
+
+## Training and evaluation scope
+
+RGB is cropped using a fixed union of all detected people over the entire video, then letterboxed to width 480 × height 832 before DWPose extraction. Body keypoints are white dots of radius 6; faces, hands, bones, colors, and temporal tracking are disabled. Latents use the distilled base VAE and temporal buckets 33, 49, 65, 81, 97, 121. Fine-tuning uses the dev transformer, learning rate 0.0002, batch size 1, accumulation 4, shifted-logit-normal timestep sampling, and 3,000 optimizer steps.
+
+Use this NTU14K adapter for the NTU525 seen-action protocol. **It is not the held-out-action checkpoint for NTU250**: NTU14K includes those action classes. The novel-action protocol requires the separate NTU7K training split/checkpoint. No quantitative benchmark claims are added by the release smoke tests.
+
+## License and attribution
+
+Built with LTX-2 by Lightricks. The adapter is an LTX-2 derivative and is distributed under the complete **LTX-2 Community License**, including all use restrictions and policies; see `LICENSE`. The base model, text encoder, and datasets retain their respective terms. No original NTU RGB videos or Gemma weights are included here.

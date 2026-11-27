@@ -1,0 +1,90 @@
+# Adapted from the step-3000 run; local paths resolved by python -m rbi.train.
+acceleration:
+  load_text_encoder_in_8bit: false
+  mixed_precision_mode: bf16
+  quantization: null
+checkpoints:
+  interval: 1000
+  keep_last_n: 2
+  no_resume: false
+  precision: bfloat16
+  save_training_state: minimal
+data:
+  num_dataloader_workers: 4
+  preprocessed_data_root: RESOLVED_BY_RBI_TRAIN
+flow_matching:
+  timestep_sampling_mode: shifted_logit_normal
+  timestep_sampling_params: {}
+hub:
+  hub_model_id: null
+  push_to_hub: false
+lora:
+  alpha: 64
+  dropout: 0.0
+  rank: 64
+  target_modules:
+  - attn1.to_k
+  - attn1.to_q
+  - attn1.to_v
+  - attn1.to_out.0
+  - attn2.to_k
+  - attn2.to_q
+  - attn2.to_v
+  - attn2.to_out.0
+  - ff.net.0.proj
+  - ff.net.2
+model:
+  load_checkpoint: null
+  model_path: RESOLVED_BY_RBI_TRAIN
+  text_encoder_path: RESOLVED_BY_RBI_TRAIN
+  training_mode: lora
+optimization:
+  batch_size: 1
+  enable_gradient_checkpointing: true
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0002
+  max_grad_norm: 1.0
+  optimizer_type: adamw
+  scheduler_params: {}
+  scheduler_type: linear
+  steps: 3000
+output_dir: RESOLVED_BY_RBI_TRAIN
+seed: 42
+training_strategy:
+  first_frame_conditioning_p: 0.0
+  name: video_to_video
+  reference_latents_dir: reference_latents
+validation:
+  frame_rate: 30.0
+  generate_audio: false
+  guidance_scale: 4.0
+  images: null
+  include_reference_in_output: true
+  inference_steps: 30
+  interval: null
+  negative_prompt: worst quality, inconsistent motion, blurry, jittery, distorted,
+    deformed limbs
+  prompts: []
+  reference_downscale_factor: 1
+  reference_videos: null
+  seed: 42
+  skip_initial_validation: true
+  stg_blocks:
+  - 29
+  stg_mode: stg_v
+  stg_scale: 1.0
+  video_dims:
+  - 480
+  - 832
+  - 81
+wandb:
+  enabled: false
+  entity: null
+  log_validation_videos: true
+  project: rbi
+  tags:
+  - ltx2
+  - ic-lora
+  - video-to-video
+  - ntu14k
+  - jkp-to-rgb

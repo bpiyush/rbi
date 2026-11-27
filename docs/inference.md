@@ -1,0 +1,46 @@
+# Inference
+
+The release implementation is `src/rbi/pipeline.py`, extracted from the audited Civo LTX-2 fork at `ddd887cd0eb8f6bb6a171c552a8da408ec311082`. It contains only the video-only, stage-one IC-LoRA path used for the released examples. The unused spatial upsampler and second-stage transformer are omitted.
+
+`configs/models.json` records the published adapter checksum and pinned Hugging Face revisions. `rbi.download` writes a separate, ignored `checkpoints/models.json` with resolved local paths. Both kinds of manifest are JSON, but serve different purposes.
+
+## Existing model files
+
+Create a local path manifest with absolute paths:
+
+```json
+{
+  "inference": "/path/to/ltx-2-19b-distilled.safetensors",
+  "training": "/path/to/ltx-2-19b-dev.safetensors",
+  "gemma": "/path/to/gemma-3-12b-it-qat-q4_0-unquantized",
+  "adapter": "/path/to/rbi-ntu14k-step3000.safetensors",
+  "dwpose": "/path/to/DWPose"
+}
+```
+
+Only `inference`, `gemma`, and `adapter` are needed for generation. Pass `--models path/to/models.json`. The supplied adapter may also be a newly trained checkpoint, with the same rank/architecture and reference metadata.
+
+To verify the published adapter while reusing large local base models:
+
+```bash
+python -m rbi.download --reuse-models checkpoints/models.json --output checkpoints/published
+python -m rbi.infer input.mp4 --models checkpoints/published/models.json --output outputs/check.mp4
+```
+
+Reused base/Gemma paths are marked as reused in the manifest. Their file contents are not automatically asserted to match the pinned Hub revisions. The adapter is always SHA-256 verified against the audited step-3000 file.
+
+## Geometry and time
+
+The CLI dimensions refer to the **actual saved output**. The original two-stage API internally halves its requested width and height in stage one; the wrapper compensates for this explicitly. The NTU paper setting is 256 × 416, equivalent to requesting 512 × 832 in that API.
+
+The pose conditioner uses LTX's resize-and-center-crop. A different input aspect ratio may lose content near an edge. NTU's prepared input is 480 × 832, and the small aspect change at inference is inherited from the audited paper code. Use an appropriate landscape output size for a landscape multi-person input, and review the crop before interpreting the output.
+
+The model needs `8k+1` frames. The wrapper repeats the last input frame to the next valid length and removes the repeated tail when writing the MP4. This preserves input duration and fractional frame rates. `--max-frames` explicitly truncates long clips; it is never implicitly set to 81.
+
+VAE decoder tiling is enabled by default, matching the original evaluation pipeline. `--no-vae-tiling` changes that setting. Inference does not use the second upsampling stage or audio. The fixed training prompt is preserved verbatim, including “bright lightning”.
+
+## Memory and reproducibility
+
+The tested configuration is BF16, one H200 NVL, no offload. `--offload cpu` and `--offload disk` expose backend options but were not validated as low-memory recipes in this release. Larger canvases and longer clips increase memory. The reported allocation does not include every CUDA/driver allocation or CPU RAM.
+
+For the checked 81-frame example, the extracted pipeline and the original Civo pipeline produced identical uint8 decoded pixels under the same seed, prompt, base files, adapter, and tiled decoder. This is a regression check on one configuration, not a guarantee of bitwise agreement across GPU types or library versions.

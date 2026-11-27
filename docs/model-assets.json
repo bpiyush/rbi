@@ -1,0 +1,83 @@
+[
+  {
+    "repo": "Lightricks/LTX-2",
+    "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+    "file": "ltx-2-19b-dev.safetensors",
+    "bytes": 43285058242,
+    "sha256": "4a51e70aad660e55648d6f0b8af15c8acaaffc06e2a4ae7c7cb01ede701981a8",
+    "hub_sha256": "4a51e70aad660e55648d6f0b8af15c8acaaffc06e2a4ae7c7cb01ede701981a8",
+    "matches_hub": true
+  },
+  {
+    "repo": "Lightricks/LTX-2",
+    "revision": "64f65d09e0b76c96202b5bc09997673184cf9b5d",
+    "file": "ltx-2-19b-distilled.safetensors",
+    "bytes": 43285058186,
+    "sha256": "c4006d689061cde0967b9d96eaf44253ff08f5de0c78e5fa1331a763cd03ee28",
+    "hub_sha256": "c4006d689061cde0967b9d96eaf44253ff08f5de0c78e5fa1331a763cd03ee28",
+    "matches_hub": true
+  },
+  {
+    "repo": "yzd-v/DWPose",
+    "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+    "file": "dw-ll_ucoco_384.onnx",
+    "bytes": 134399116,
+    "sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843",
+    "hub_sha256": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843",
+    "matches_hub": true
+  },
+  {
+    "repo": "yzd-v/DWPose",
+    "revision": "1a7144101628d69ee7a3768d1ee3a094070dc388",
+    "file": "yolox_l.onnx",
+    "bytes": 216746733,
+    "sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411",
+    "hub_sha256": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411",
+    "matches_hub": true
+  },
+  {
+    "repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "file": "model-00001-of-00005.safetensors",
+    "bytes": 4979902192,
+    "sha256": "e6fb899db428481aafb45a20130457df6e247e7cb03b7d9f01ee4bc2a9a08138",
+    "hub_sha256": "e6fb899db428481aafb45a20130457df6e247e7cb03b7d9f01ee4bc2a9a08138",
+    "matches_hub": true
+  },
+  {
+    "repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "file": "model-00002-of-00005.safetensors",
+    "bytes": 4931296592,
+    "sha256": "d251e7fe9799d529405ddb61705a44cd700bd30a8b66a8d44ae26ddf8365dbc6",
+    "hub_sha256": "d251e7fe9799d529405ddb61705a44cd700bd30a8b66a8d44ae26ddf8365dbc6",
+    "matches_hub": true
+  },
+  {
+    "repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "file": "model-00003-of-00005.safetensors",
+    "bytes": 4931296656,
+    "sha256": "0684ef801385f0669a0b3e4ab160c50877efdbfa40eb97788595985de2743e78",
+    "hub_sha256": "0684ef801385f0669a0b3e4ab160c50877efdbfa40eb97788595985de2743e78",
+    "matches_hub": true
+  },
+  {
+    "repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "file": "model-00004-of-00005.safetensors",
+    "bytes": 4931296656,
+    "sha256": "b4b964e6526f81ccfa625c900b72ce92d5e0fd2debb75998763038ad06b9c541",
+    "hub_sha256": "b4b964e6526f81ccfa625c900b72ce92d5e0fd2debb75998763038ad06b9c541",
+    "matches_hub": true
+  },
+  {
+    "repo": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+    "revision": "68f7ee4fbd59087436ada77ed2d62f373fdd4482",
+    "file": "model-00005-of-00005.safetensors",
+    "bytes": 4601000928,
+    "sha256": "4ef2de8f93e165b4e02425769fc566000b0674256ef0c3a27b23a0d45eb12088",
+    "hub_sha256": "4ef2de8f93e165b4e02425769fc566000b0674256ef0c3a27b23a0d45eb12088",
+    "matches_hub": true
+  }
+]
