@@ -40,13 +40,13 @@ The adapter is not a complete base model. Inference also needs the distilled LTX
 
 ## Inference recipe
 
-Use the accompanying RBI code release's `python -m rbi.download` and `python -m rbi.infer` commands. The code repository is currently being prepared; this card does not claim a public code URL before publication. `training-config.yaml` and `models.json` document the exact recipe and upstream model revisions.
+Use the [RBI code release](https://github.com/bpiyush/rbi)'s `python -m rbi.download` and `python -m rbi.infer` commands. `training-config.yaml` and `models.json` document the exact recipe and upstream model revisions.
 
 The paper configuration uses the distilled eight-step schedule, seed 42, stage one only, no audio, reference strength 1, and the following fixed prompt (spelling retained from training):
 
 > Observe the provided body keypoints and imagine a person(s) naturally performing the depicted movement. Full body visible, bright lightning, static camera.
 
-For NTU examples the original two-stage API receives width 512 and height 832. **Stage-one output is 256 × 416**, and the release CLI exposes those actual output dimensions. The conditioner resizes and center-crops the input to that canvas. Temporal length is padded by repeating the final frame to the next `8k+1`; the release trims that padding from the saved video. VAE decoding uses the default tiled configuration.
+The release API and CLI default to **480 × 832 (width × height)**, matching the NTU training canvas. These are actual saved output dimensions: the wrapper compensates for the original two-stage API halving its requested dimensions in stage one. Earlier evaluation examples and release smoke tests used smaller 256 × 416 outputs; their memory measurements do not describe the new full-resolution default. The conditioner resizes and center-crops the input to that canvas. Temporal length is padded by repeating the final frame to the next `8k+1`; the release trims that padding from the saved video. VAE decoding uses the default tiled configuration.
 
 The optional second upsampling stage is not part of this release recipe. This adapter was trained on the dev base; using distilled weights at inference is intentional.
 

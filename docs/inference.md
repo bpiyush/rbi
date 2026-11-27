@@ -31,9 +31,9 @@ Reused base/Gemma paths are marked as reused in the manifest. Their file content
 
 ## Geometry and time
 
-The CLI dimensions refer to the **actual saved output**. The original two-stage API internally halves its requested width and height in stage one; the wrapper compensates for this explicitly. The NTU paper setting is 256 × 416, equivalent to requesting 512 × 832 in that API.
+The CLI dimensions refer to the **actual saved output**. The original two-stage API internally halves its requested width and height in stage one; the wrapper compensates for this explicitly. The release defaults to **480 × 832 (width × height)**, matching the NTU training canvas. Internally it requests 960 × 1664 so that stage one actually produces 480 × 832. Earlier evaluation runs and release smoke tests used 256 × 416; those measurements should not be confused with the full-resolution default.
 
-The pose conditioner uses LTX's resize-and-center-crop. A different input aspect ratio may lose content near an edge. NTU's prepared input is 480 × 832, and the small aspect change at inference is inherited from the audited paper code. Use an appropriate landscape output size for a landscape multi-person input, and review the crop before interpreting the output.
+The pose conditioner uses LTX's resize-and-center-crop. A different input aspect ratio may lose content near an edge. NTU's prepared input and default inference output are both 480 × 832. Use an appropriate landscape output size for a landscape multi-person input, and review the crop before interpreting the output.
 
 The model needs `8k+1` frames. The wrapper repeats the last input frame to the next valid length and removes the repeated tail when writing the MP4. This preserves input duration and fractional frame rates. `--max-frames` explicitly truncates long clips; it is never implicitly set to 81.
 
@@ -53,11 +53,11 @@ The CLI and public API use the same generation function:
 from rbi import generate
 
 output = generate(
-    "assets/two-people/input.mp4",
+    "assets/novel-motion/input.mp4",
     output="outputs/example.mp4",
     models="checkpoints/models.json",
-    width=416,
-    height=256,
+    width=640,
+    height=352,
     max_frames=81,
     seed=42,
 )

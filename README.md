@@ -13,9 +13,9 @@
 
 | Input: Johansson keypoints | Generated RGB |
 |:---:|:---:|
-| [![Moving keypoints of two people](assets/two-people/input.gif)](assets/two-people/input.mp4) | [![Imagined RGB video of two people walking](assets/two-people/generated.gif)](assets/two-people/generated.mp4) |
+| [![Keypoint input for novel motion](assets/novel-motion/input.gif)](assets/novel-motion/input.mp4) | [![Generated RGB for novel motion](assets/novel-motion/generated.gif)](assets/novel-motion/generated.mp4) |
 
-*Two people walking — an actual example from the [project page](https://bpiyush.github.io/johansson/#qualitative-keypoints). Click either preview for the full MP4. Both original videos are included in [assets/two-people](assets/two-people/).*
+*Novel motion — example 5 of 11 in “Qualitative Results: Johansson’s Keypoints” from the [project page](https://bpiyush.github.io/johansson/#qualitative-keypoints). Click either preview for the full MP4. Both original videos are included in [assets/novel-motion](assets/novel-motion/).*
 
 Can a model recognize an action from motion alone? Johansson's point-light displays reduce people to a handful of moving keypoints: their movement reveals the action even when individual frames offer little information about form. As shown on the [project page](https://bpiyush.github.io/johansson/), modern discriminative multimodal language models struggle with these signals.
 
@@ -41,23 +41,23 @@ The download command fetches the released adapter, distilled LTX-2 base, and Gem
 from rbi import generate
 
 video = generate(
-    "assets/two-people/input.mp4",
-    output="outputs/two-people-python.mp4",
-    width=416,
-    height=256,
+    "assets/novel-motion/input.mp4",
+    output="outputs/novel-motion-python.mp4",
+    width=640,
+    height=352,
     max_frames=81,
 )
 print(video)
 ```
 
-`generate` returns the saved video's path and writes a JSON record of the settings beside it. This example processes the first 81 frames; omit `max_frames` to process the full clip. Each call loads the model. You can also pass `models="path/to/models.json"` and `seed=42`.
+`generate` returns the saved video's path and writes a JSON record of the settings beside it. This landscape example uses 640 × 352 to preserve its aspect ratio and processes the first 81 frames; omit `max_frames` to process the full clip. Each call loads the model. You can also pass `models="path/to/models.json"` and `seed=42`.
 
 ### Command line
 
 ```bash
-python -m rbi.infer assets/two-people/input.mp4 \
-  --width 416 --height 256 --max-frames 81 \
-  --output outputs/two-people-cli.mp4
+python -m rbi.infer assets/novel-motion/input.mp4 \
+  --width 640 --height 352 --max-frames 81 \
+  --output outputs/novel-motion-cli.mp4
 ```
 
 For a prepared NTU keypoint video, use the default portrait canvas:
@@ -66,9 +66,9 @@ For a prepared NTU keypoint video, use the default portrait canvas:
 python -m rbi.infer path/to/keypoints.mp4 --output outputs/generated.mp4
 ```
 
-The defaults are **256 × 416**, the input frame rate, seed 42, the distilled eight-step schedule, and stage one only, without audio. Width and height specify the actual output size and must be multiples of 32. Every input frame is used unless explicitly capped; temporary repeated-frame padding is removed from the output. The conditioner resizes and center-crops to the requested aspect ratio.
+The default output is **480 × 832 (width × height), matching the NTU training canvas**; other defaults are the input frame rate, seed 42, the distilled eight-step schedule, and stage one only, without audio. Width and height specify the actual output size and must be multiples of 32. Every input frame is used unless explicitly capped; temporary repeated-frame padding is removed from the output. The conditioner resizes and center-crops to the requested aspect ratio.
 
-Small inference examples used about **37 GiB** peak allocated GPU memory on a single H200 NVL. Longer clips and larger canvases require more memory; CPU and Mac inference are not supported by this recipe. See [inference details](docs/inference.md) for existing model files, geometry, tiling, and offloading.
+Earlier small inference checks at 256 × 416 or 416 × 256 used about **37 GiB** peak allocated GPU memory on a single H200 NVL; this is not a measurement for the 480 × 832 default. Longer clips and larger canvases require more memory; CPU and Mac inference are not supported by this recipe. See [inference details](docs/inference.md) for existing model files, geometry, tiling, and offloading.
 
 ## Training
 
