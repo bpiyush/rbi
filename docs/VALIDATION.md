@@ -40,4 +40,4 @@ The original/reference audit inputs and scripts are in ignored `.audit/`; they a
 
 ## Limits
 
-The full 14K dataset was not reprocessed or retrained for 3,000 steps, and full benchmark numbers were not rerun. Large canvases, all long-clip memory limits, multi-GPU training, low-memory offload modes, and MLLM SFT were not validated. The checks establish a working portable inference/training path and small-example agreement, not full experimental replication. Review the qualitative artifacts before choosing which ones to publish.
+The full 14K dataset was not reprocessed or retrained for 3,000 steps, and full benchmark numbers were not rerun. Large canvases, all long-clip memory limits, multi-GPU training, and low-memory offload modes were not validated. The checks establish a working portable inference/training path and small-example agreement, not full experimental replication. Review the qualitative artifacts before choosing which ones to publish.

@@ -25,4 +25,4 @@ Each completed stage must identify its exact command, configuration, inputs, out
 
 The LTX inference, preprocessing, latent-cache, and training paths ran on Civo. A fresh Hub adapter download was verified through inference, and the reference/refactored decoded pixels matched in the parity check. Review artifacts are available locally at http://localhost:8010/review/. See `VALIDATION.md` for measured checks and limits.
 
-The optional MLLM SFT launcher remains an extracted source recipe, not a newly validated full training run. No full 3,000-step retraining or complete benchmark sweep was performed. The source repository remains local for review; only the explicitly requested Hugging Face adapter was published.
+No full 3,000-step retraining or complete benchmark sweep was performed. The source repository remains local for review; only the explicitly requested Hugging Face adapter was published.

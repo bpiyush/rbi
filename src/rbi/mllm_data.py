@@ -1,4 +1,4 @@
-"""Export NTU split CSVs to the video JSONL format used by MLLM evaluation and SFT."""
+"""Export NTU split CSVs to the video JSONL format used by MLLM evaluation."""
 
 from __future__ import annotations
 

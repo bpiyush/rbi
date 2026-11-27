@@ -100,7 +100,7 @@ NTU14K is appropriate for NTU525 seen-action evaluation. **Do not report its NTU
 
 ## Recognition and MLLM data
 
-A small Qwen3-VL recognition command and JSONL exporter support evaluation on JKP or generated RGB. A portable version of the original ms-swift SFT launch recipe is also included separately. See [recognition](docs/recognition.md) for commands and the differences from the paper’s full model sweep.
+A small Qwen3-VL recognition command and JSONL exporter support evaluation on JKP or generated RGB. See [recognition](docs/recognition.md) for commands and the differences from the paper’s full model sweep.
 
 ## Review and verification
 
